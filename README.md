@@ -1,4 +1,4 @@
-# ProVision — Stanley Black & Decker Support Demo
+# Stanley Black & Decker Product Support Demo
 
 A responsive Next.js support portal with an embedded IBM watsonx Orchestrate
 assistant. The project is configured for standard Git hosting and one-click

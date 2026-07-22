@@ -66,10 +66,10 @@ export default function Home() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Stanley Black and Decker ProVision home">
+        <a className="brand" href="#top" aria-label="Stanley Black and Decker demo home">
           <span className="brand-mark"><span>STANLEY</span><span>BLACK+DECKER</span></span>
           <span className="brand-divider" />
-          <span className="product-name">ProVision</span>
+          <span className="product-name">Demo Environment</span>
         </a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Primary navigation">
           <a className="active" href="#support">Support</a>
@@ -101,7 +101,7 @@ export default function Home() {
 
       <section className="workspace" id="support">
         <div className="workspace-heading">
-          <div><span className="section-kicker">PROVISION ASSISTANT</span><h2>How can we help today?</h2></div>
+          <div><span className="section-kicker">SUPPORT ASSISTANT DEMO</span><h2>How can we help today?</h2></div>
           <div className="online"><span /> Assistant online</div>
         </div>
 
@@ -119,16 +119,16 @@ export default function Home() {
             <div className="emergency-card"><span>i</span><div><b>Safety comes first</b><p>Stop using a product if it is damaged, smoking, or behaving unexpectedly.</p></div></div>
           </aside>
 
-          <section className="assistant-card" aria-label="ProVision support assistant">
+          <section className="assistant-card" aria-label="Support assistant demo">
             <div className="assistant-header">
               <div className="assistant-badge">P<span>+</span></div>
-              <div><h3>ProVision Support</h3><p>AI-powered product &amp; service assistant</p></div>
+              <div><h3>Product Support Assistant</h3><p>AI-powered demo experience</p></div>
               <span className="secure">◇ Secure session</span>
             </div>
             <div id="root" className="chat-root">
               <div className="chat-placeholder">
                 <div className="placeholder-mark">P<span>+</span></div>
-                <h3>Welcome to ProVision</h3>
+                <h3>Welcome to the support demo</h3>
                 <p>The support assistant is connecting. You can ask about tools, parts, warranties, manuals, or service options.</p>
                 <div className="typing"><span /><span /><span /></div>
               </div>
