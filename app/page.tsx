@@ -13,6 +13,7 @@ declare global {
       chatOptions: { agentId: string };
     };
     wxoLoader?: { init: () => void };
+    wxoInitialized?: boolean;
   }
 }
 
@@ -46,13 +47,21 @@ export default function Home() {
 
     const existing = document.querySelector<HTMLScriptElement>('script[data-wxo="provision"]');
     if (existing) {
-      window.wxoLoader?.init();
+      if (window.wxoLoader && !window.wxoInitialized) {
+        window.wxoInitialized = true;
+        window.wxoLoader.init();
+      }
       return;
     }
     const script = document.createElement("script");
     script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
     script.dataset.wxo = "provision";
-    script.addEventListener("load", () => window.wxoLoader?.init());
+    script.addEventListener("load", () => {
+      if (window.wxoLoader && !window.wxoInitialized) {
+        window.wxoInitialized = true;
+        window.wxoLoader.init();
+      }
+    });
     document.head.appendChild(script);
   }, []);
 
@@ -111,7 +120,7 @@ export default function Home() {
             <p>Choose a starting point or ask the assistant anything.</p>
             <div className="topic-list">
               {topics.map((topic) => (
-                <button key={topic.label} onClick={() => document.getElementById("root")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
+                <button key={topic.label} onClick={() => document.getElementById("assistant-demo")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
                   <span className="topic-icon">{topic.icon}</span><span><b>{topic.label}</b><small>{topic.detail}</small></span><span className="arrow">→</span>
                 </button>
               ))}
@@ -119,13 +128,13 @@ export default function Home() {
             <div className="emergency-card"><span>i</span><div><b>Safety comes first</b><p>Stop using a product if it is damaged, smoking, or behaving unexpectedly.</p></div></div>
           </aside>
 
-          <section className="assistant-card" aria-label="Support assistant demo">
+          <section className="assistant-card" id="assistant-demo" aria-label="Support assistant demo">
             <div className="assistant-header">
               <div className="assistant-badge">P<span>+</span></div>
               <div><h3>Product Support Assistant</h3><p>AI-powered demo experience</p></div>
               <span className="secure">◇ Secure session</span>
             </div>
-            <div id="root" className="chat-root">
+            <div className="chat-stage">
               <div className="chat-placeholder">
                 <div className="placeholder-mark">P<span>+</span></div>
                 <h3>Welcome to the support demo</h3>
