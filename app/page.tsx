@@ -88,7 +88,7 @@ export default function Home() {
         </nav>
         <div className="header-actions">
           <button className="icon-button" aria-label="Notifications">♢<span className="notification-dot" /></button>
-          <button className="profile-button" aria-label="Open profile"><span className="avatar">JD</span><span className="profile-copy"><b>Jordan Davis</b><small>Service partner</small></span><span>⌄</span></button>
+          <button className="profile-button" aria-label="Open profile"><span className="avatar">AK</span><span className="profile-copy"><b>Arvind Krishna</b><small>Service partner</small></span><span>⌄</span></button>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle menu">☰</button>
         </div>
       </header>
